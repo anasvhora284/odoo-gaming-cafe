@@ -1,86 +1,365 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <data noupdate="1">
-        <!-- Demo customers -->
-        <record id="demo_customer_rahul" model="res.partner">
-            <field name="name">Rahul Mehta</field>
-            <field name="phone">9876500011</field>
+        <!-- Fictional gamer-tag customers; phone numbers are placeholders. -->
+        <record id="demo_customer_nightowl" model="res.partner">
+            <field name="name">NightOwl_07</field>
+            <field name="phone">9000000001</field>
             <field name="customer_rank">1</field>
         </record>
-        <record id="demo_customer_amit" model="res.partner">
-            <field name="name">Amit Shah</field>
-            <field name="phone">9876500022</field>
+        <record id="demo_customer_pixelqueen" model="res.partner">
+            <field name="name">PixelQueen</field>
+            <field name="phone">9000000002</field>
             <field name="customer_rank">1</field>
         </record>
-        <record id="demo_customer_neha" model="res.partner">
-            <field name="name">Neha Patel</field>
-            <field name="phone">9876500033</field>
+        <record id="demo_customer_raceking" model="res.partner">
+            <field name="name">RaceKing99</field>
+            <field name="phone">9000000003</field>
+            <field name="customer_rank">1</field>
+        </record>
+        <record id="demo_customer_zenith" model="res.partner">
+            <field name="name">Zenith</field>
+            <field name="phone">9000000004</field>
+            <field name="customer_rank">1</field>
+        </record>
+        <record id="demo_customer_bytebandit" model="res.partner">
+            <field name="name">ByteBandit</field>
+            <field name="phone">9000000005</field>
             <field name="customer_rank">1</field>
         </record>
 
-        <!-- Active walk-in session for the dashboard -->
+        <!-- Vendors / payees for expenses -->
+        <record id="demo_vendor_landlord" model="res.partner">
+            <field name="name">Demo Landlord</field>
+        </record>
+        <record id="demo_vendor_wholesale" model="res.partner">
+            <field name="name">Demo Snack Wholesaler</field>
+        </record>
+
         <record id="demo_session_playing" model="gaming.session">
-            <field name="name">GS/DEMO/PLAYING</field>
-            <field name="customer_id" ref="demo_customer_rahul"/>
+            <field name="customer_id" ref="demo_customer_nightowl"/>
             <field name="station_id" ref="gaming_cafe.station_ps5_01"/>
             <field name="rate_id" ref="gaming_cafe.rate_normal_60"/>
-            <field name="date" eval="datetime.now().date()"/>
-            <field name="start_time" eval="datetime.now() - timedelta(minutes=25)"/>
+            <field name="date" eval="(datetime.now() + timedelta(minutes=-25)).date()"/>
+            <field name="start_time" eval="datetime.now() + timedelta(minutes=-25)"/>
             <field name="end_time" eval="datetime.now() + timedelta(minutes=35)"/>
             <field name="num_players">2</field>
-            <field name="state">playing</field>
             <field name="source">walkin</field>
+            <field name="state">playing</field>
         </record>
-
-        <!-- Upcoming booking for the dashboard -->
         <record id="demo_session_booked" model="gaming.session">
-            <field name="name">GS/DEMO/BOOKED</field>
-            <field name="customer_id" ref="demo_customer_amit"/>
+            <field name="customer_id" ref="demo_customer_raceking"/>
             <field name="station_id" ref="gaming_cafe.station_racing"/>
             <field name="rate_id" ref="gaming_cafe.rate_racing_60"/>
-            <field name="date" eval="datetime.now().date()"/>
+            <field name="date" eval="(datetime.now() + timedelta(minutes=50)).date()"/>
             <field name="start_time" eval="datetime.now() + timedelta(minutes=50)"/>
             <field name="end_time" eval="datetime.now() + timedelta(minutes=110)"/>
             <field name="num_players">1</field>
-            <field name="state">booked</field>
             <field name="source">booking</field>
+            <field name="state">booked</field>
         </record>
-
-        <!-- Completed session for reports and history -->
-        <record id="demo_session_done" model="gaming.session">
-            <field name="name">GS/DEMO/DONE</field>
-            <field name="customer_id" ref="demo_customer_neha"/>
+        <record id="demo_session_pending" model="gaming.session">
+            <field name="customer_id" ref="demo_customer_bytebandit"/>
+            <field name="station_id" ref="gaming_cafe.station_racing"/>
+            <field name="rate_id" ref="gaming_cafe.rate_racing_60"/>
+            <field name="date" eval="(datetime.now() + timedelta(minutes=-200)).date()"/>
+            <field name="start_time" eval="datetime.now() + timedelta(minutes=-200)"/>
+            <field name="end_time" eval="datetime.now() + timedelta(minutes=-140)"/>
+            <field name="actual_end_time" eval="datetime.now() + timedelta(minutes=-140)"/>
+            <field name="num_players">1</field>
+            <field name="source">walkin</field>
+            <field name="state">pending_payment</field>
+        </record>
+        <record id="demo_session_today_done" model="gaming.session">
+            <field name="customer_id" ref="demo_customer_zenith"/>
+            <field name="station_id" ref="gaming_cafe.station_ps5_02"/>
+            <field name="rate_id" ref="gaming_cafe.rate_normal_30"/>
+            <field name="date" eval="(datetime.now() + timedelta(minutes=-330)).date()"/>
+            <field name="start_time" eval="datetime.now() + timedelta(minutes=-330)"/>
+            <field name="end_time" eval="datetime.now() + timedelta(minutes=-300)"/>
+            <field name="actual_end_time" eval="datetime.now() + timedelta(minutes=-300)"/>
+            <field name="num_players">1</field>
+            <field name="source">walkin</field>
+            <field name="state">done</field>
+        </record>
+        <record id="demo_session_d1a" model="gaming.session">
+            <field name="customer_id" ref="demo_customer_pixelqueen"/>
+            <field name="station_id" ref="gaming_cafe.station_ps5_01"/>
+            <field name="rate_id" ref="gaming_cafe.rate_normal_60"/>
+            <field name="date" eval="(datetime.now() + timedelta(minutes=-1440-180)).date()"/>
+            <field name="start_time" eval="datetime.now() + timedelta(minutes=-1440-180)"/>
+            <field name="end_time" eval="datetime.now() + timedelta(minutes=-1440-120)"/>
+            <field name="actual_end_time" eval="datetime.now() + timedelta(minutes=-1440-120)"/>
+            <field name="num_players">2</field>
+            <field name="source">booking</field>
+            <field name="state">done</field>
+        </record>
+        <record id="demo_session_d1b" model="gaming.session">
+            <field name="customer_id" ref="demo_customer_raceking"/>
+            <field name="station_id" ref="gaming_cafe.station_racing"/>
+            <field name="rate_id" ref="gaming_cafe.rate_racing_60"/>
+            <field name="date" eval="(datetime.now() + timedelta(minutes=-1440-300)).date()"/>
+            <field name="start_time" eval="datetime.now() + timedelta(minutes=-1440-300)"/>
+            <field name="end_time" eval="datetime.now() + timedelta(minutes=-1440-240)"/>
+            <field name="actual_end_time" eval="datetime.now() + timedelta(minutes=-1440-240)"/>
+            <field name="num_players">1</field>
+            <field name="source">walkin</field>
+            <field name="state">done</field>
+        </record>
+        <record id="demo_session_d2" model="gaming.session">
+            <field name="customer_id" ref="demo_customer_nightowl"/>
             <field name="station_id" ref="gaming_cafe.station_ps5_02"/>
             <field name="rate_id" ref="gaming_cafe.rate_normal_60"/>
-            <field name="date" eval="(datetime.now() - timedelta(days=1)).date()"/>
-            <field name="start_time" eval="datetime.now() - timedelta(days=1, hours=2)"/>
-            <field name="end_time" eval="datetime.now() - timedelta(days=1, hours=1)"/>
-            <field name="actual_end_time" eval="datetime.now() - timedelta(days=1, hours=1)"/>
+            <field name="date" eval="(datetime.now() + timedelta(minutes=-2880-200)).date()"/>
+            <field name="start_time" eval="datetime.now() + timedelta(minutes=-2880-200)"/>
+            <field name="end_time" eval="datetime.now() + timedelta(minutes=-2880-140)"/>
+            <field name="actual_end_time" eval="datetime.now() + timedelta(minutes=-2880-140)"/>
+            <field name="num_players">1</field>
+            <field name="source">walkin</field>
             <field name="state">done</field>
+        </record>
+        <record id="demo_session_d3" model="gaming.session">
+            <field name="customer_id" ref="demo_customer_zenith"/>
+            <field name="station_id" ref="gaming_cafe.station_racing"/>
+            <field name="rate_id" ref="gaming_cafe.rate_racing_30"/>
+            <field name="date" eval="(datetime.now() + timedelta(minutes=-4320-240)).date()"/>
+            <field name="start_time" eval="datetime.now() + timedelta(minutes=-4320-240)"/>
+            <field name="end_time" eval="datetime.now() + timedelta(minutes=-4320-210)"/>
+            <field name="actual_end_time" eval="datetime.now() + timedelta(minutes=-4320-210)"/>
+            <field name="num_players">1</field>
             <field name="source">booking</field>
+            <field name="state">done</field>
+        </record>
+        <record id="demo_session_d4" model="gaming.session">
+            <field name="customer_id" ref="demo_customer_bytebandit"/>
+            <field name="station_id" ref="gaming_cafe.station_ps5_01"/>
+            <field name="rate_id" ref="gaming_cafe.rate_normal_60"/>
+            <field name="date" eval="(datetime.now() + timedelta(minutes=-5760-300)).date()"/>
+            <field name="start_time" eval="datetime.now() + timedelta(minutes=-5760-300)"/>
+            <field name="end_time" eval="datetime.now() + timedelta(minutes=-5760-240)"/>
+            <field name="actual_end_time" eval="datetime.now() + timedelta(minutes=-5760-230)"/>
+            <field name="num_players">3</field>
+            <field name="source">walkin</field>
+            <field name="state">done</field>
+        </record>
+        <record id="demo_session_d6" model="gaming.session">
+            <field name="customer_id" ref="demo_customer_pixelqueen"/>
+            <field name="station_id" ref="gaming_cafe.station_ps5_02"/>
+            <field name="rate_id" ref="gaming_cafe.rate_normal_30"/>
+            <field name="date" eval="(datetime.now() + timedelta(minutes=-8640-120)).date()"/>
+            <field name="start_time" eval="datetime.now() + timedelta(minutes=-8640-120)"/>
+            <field name="end_time" eval="datetime.now() + timedelta(minutes=-8640-90)"/>
+            <field name="actual_end_time" eval="datetime.now() + timedelta(minutes=-8640-90)"/>
+            <field name="num_players">1</field>
+            <field name="source">walkin</field>
+            <field name="state">done</field>
+        </record>
+        <record id="demo_session_cancelled" model="gaming.session">
+            <field name="customer_id" ref="demo_customer_zenith"/>
+            <field name="station_id" ref="gaming_cafe.station_ps5_02"/>
+            <field name="rate_id" ref="gaming_cafe.rate_normal_60"/>
+            <field name="date" eval="(datetime.now() + timedelta(minutes=300)).date()"/>
+            <field name="start_time" eval="datetime.now() + timedelta(minutes=300)"/>
+            <field name="end_time" eval="datetime.now() + timedelta(minutes=360)"/>
+            <field name="num_players">1</field>
+            <field name="source">booking</field>
+            <field name="state">cancelled</field>
+        </record>
+        <record id="demo_snack_1" model="gaming.session.snack">
+            <field name="session_id" ref="demo_session_playing"/>
+            <field name="product_id" ref="gaming_cafe.product_chips_10"/>
+            <field name="quantity">2</field>
+            <field name="unit_price">10</field>
+        </record>
+        <record id="demo_snack_2" model="gaming.session.snack">
+            <field name="session_id" ref="demo_session_playing"/>
+            <field name="product_id" ref="gaming_cafe.product_cold_drink"/>
+            <field name="quantity">1</field>
+            <field name="unit_price">40</field>
+        </record>
+        <record id="demo_snack_3" model="gaming.session.snack">
+            <field name="session_id" ref="demo_session_pending"/>
+            <field name="product_id" ref="gaming_cafe.product_water"/>
+            <field name="quantity">2</field>
+            <field name="unit_price">20</field>
+        </record>
+        <record id="demo_snack_4" model="gaming.session.snack">
+            <field name="session_id" ref="demo_session_today_done"/>
+            <field name="product_id" ref="gaming_cafe.product_kurkure_10"/>
+            <field name="quantity">1</field>
+            <field name="unit_price">10</field>
+        </record>
+        <record id="demo_snack_5" model="gaming.session.snack">
+            <field name="session_id" ref="demo_session_d1a"/>
+            <field name="product_id" ref="gaming_cafe.product_cold_drink"/>
+            <field name="quantity">2</field>
+            <field name="unit_price">40</field>
+        </record>
+        <record id="demo_snack_6" model="gaming.session.snack">
+            <field name="session_id" ref="demo_session_d1a"/>
+            <field name="product_id" ref="gaming_cafe.product_chips_5"/>
+            <field name="quantity">2</field>
+            <field name="unit_price">5</field>
+        </record>
+        <record id="demo_snack_7" model="gaming.session.snack">
+            <field name="session_id" ref="demo_session_d1b"/>
+            <field name="product_id" ref="gaming_cafe.product_water"/>
+            <field name="quantity">1</field>
+            <field name="unit_price">20</field>
+        </record>
+        <record id="demo_snack_8" model="gaming.session.snack">
+            <field name="session_id" ref="demo_session_d2"/>
+            <field name="product_id" ref="gaming_cafe.product_kurkure_5"/>
+            <field name="quantity">2</field>
+            <field name="unit_price">5</field>
+        </record>
+        <record id="demo_snack_9" model="gaming.session.snack">
+            <field name="session_id" ref="demo_session_d4"/>
+            <field name="product_id" ref="gaming_cafe.product_cold_drink"/>
+            <field name="quantity">3</field>
+            <field name="unit_price">40</field>
+        </record>
+        <record id="demo_snack_10" model="gaming.session.snack">
+            <field name="session_id" ref="demo_session_d4"/>
+            <field name="product_id" ref="gaming_cafe.product_chips_10"/>
+            <field name="quantity">3</field>
+            <field name="unit_price">10</field>
         </record>
 
-        <!-- Payments populate the cash/UPI summaries and session history -->
-        <record id="demo_payment_playing" model="gaming.payment">
+        <!-- Payments: paid amounts match session totals except the live and pending ones -->
+        <record id="demo_payment_1" model="gaming.payment">
             <field name="session_id" ref="demo_session_playing"/>
             <field name="amount">100</field>
             <field name="method">upi</field>
             <field name="payment_type">prepayment</field>
-            <field name="reference">DEMO-UPI-001</field>
+            <field name="reference">UPI-DEMO-0001</field>
+            <field name="date" eval="datetime.now() - timedelta(days=0, hours=1)"/>
         </record>
-        <record id="demo_payment_booked" model="gaming.payment">
+        <record id="demo_payment_2" model="gaming.payment">
             <field name="session_id" ref="demo_session_booked"/>
             <field name="amount">200</field>
             <field name="method">cash</field>
             <field name="payment_type">prepayment</field>
-            <field name="reference">DEMO-CASH-001</field>
+            <field name="date" eval="datetime.now() - timedelta(days=0, hours=1)"/>
         </record>
-        <record id="demo_payment_done" model="gaming.payment">
-            <field name="session_id" ref="demo_session_done"/>
-            <field name="amount">150</field>
+        <record id="demo_payment_3" model="gaming.payment">
+            <field name="session_id" ref="demo_session_pending"/>
+            <field name="amount">100</field>
+            <field name="method">cash</field>
+            <field name="payment_type">prepayment</field>
+            <field name="date" eval="datetime.now() - timedelta(days=0, hours=1)"/>
+        </record>
+        <record id="demo_payment_4" model="gaming.payment">
+            <field name="session_id" ref="demo_session_today_done"/>
+            <field name="amount">110</field>
+            <field name="method">upi</field>
+            <field name="payment_type">postpayment</field>
+            <field name="reference">UPI-DEMO-0002</field>
+            <field name="date" eval="datetime.now() - timedelta(days=0, hours=1)"/>
+        </record>
+        <record id="demo_payment_5" model="gaming.payment">
+            <field name="session_id" ref="demo_session_d1a"/>
+            <field name="amount">100</field>
+            <field name="method">cash</field>
+            <field name="payment_type">prepayment</field>
+            <field name="date" eval="datetime.now() - timedelta(days=1, hours=1)"/>
+        </record>
+        <record id="demo_payment_6" model="gaming.payment">
+            <field name="session_id" ref="demo_session_d1a"/>
+            <field name="amount">190</field>
+            <field name="method">upi</field>
+            <field name="payment_type">postpayment</field>
+            <field name="reference">UPI-DEMO-0003</field>
+            <field name="date" eval="datetime.now() - timedelta(days=1, hours=1)"/>
+        </record>
+        <record id="demo_payment_7" model="gaming.payment">
+            <field name="session_id" ref="demo_session_d1b"/>
+            <field name="amount">220</field>
             <field name="method">cash</field>
             <field name="payment_type">postpayment</field>
-            <field name="reference">DEMO-CASH-002</field>
+            <field name="date" eval="datetime.now() - timedelta(days=1, hours=1)"/>
+        </record>
+        <record id="demo_payment_8" model="gaming.payment">
+            <field name="session_id" ref="demo_session_d2"/>
+            <field name="amount">160</field>
+            <field name="method">upi</field>
+            <field name="payment_type">postpayment</field>
+            <field name="reference">UPI-DEMO-0004</field>
+            <field name="date" eval="datetime.now() - timedelta(days=2, hours=1)"/>
+        </record>
+        <record id="demo_payment_9" model="gaming.payment">
+            <field name="session_id" ref="demo_session_d3"/>
+            <field name="amount">100</field>
+            <field name="method">cash</field>
+            <field name="payment_type">prepayment</field>
+            <field name="date" eval="datetime.now() - timedelta(days=3, hours=1)"/>
+        </record>
+        <record id="demo_payment_10" model="gaming.payment">
+            <field name="session_id" ref="demo_session_d4"/>
+            <field name="amount">200</field>
+            <field name="method">cash</field>
+            <field name="payment_type">prepayment</field>
+            <field name="date" eval="datetime.now() - timedelta(days=4, hours=1)"/>
+        </record>
+        <record id="demo_payment_11" model="gaming.payment">
+            <field name="session_id" ref="demo_session_d4"/>
+            <field name="amount">225</field>
+            <field name="method">upi</field>
+            <field name="payment_type">postpayment</field>
+            <field name="reference">UPI-DEMO-0005</field>
+            <field name="date" eval="datetime.now() - timedelta(days=4, hours=1)"/>
+        </record>
+        <record id="demo_payment_12" model="gaming.payment">
+            <field name="session_id" ref="demo_session_d6"/>
+            <field name="amount">100</field>
+            <field name="method">cash</field>
+            <field name="payment_type">postpayment</field>
+            <field name="date" eval="datetime.now() - timedelta(days=6, hours=1)"/>
+        </record>
+
+        <record id="demo_expense_1" model="gaming.expense">
+            <field name="name">Monthly shop rent</field>
+            <field name="category">rent</field>
+            <field name="amount">12000</field>
+            <field name="date" eval="(datetime.now() - timedelta(days=30)).date()"/>
+            <field name="partner_id" ref="demo_vendor_landlord"/>
+            <field name="method">bank</field>
+        </record>
+        <record id="demo_expense_2" model="gaming.expense">
+            <field name="name">Electricity bill</field>
+            <field name="category">utility</field>
+            <field name="amount">3200</field>
+            <field name="date" eval="(datetime.now() - timedelta(days=12)).date()"/>
+            <field name="method">upi</field>
+        </record>
+        <record id="demo_expense_3" model="gaming.expense">
+            <field name="name">Controller repair</field>
+            <field name="category">maintenance</field>
+            <field name="amount">850</field>
+            <field name="date" eval="(datetime.now() - timedelta(days=9)).date()"/>
+            <field name="method">cash</field>
+        </record>
+        <record id="demo_expense_4" model="gaming.expense">
+            <field name="name">Snack restock</field>
+            <field name="category">vendor</field>
+            <field name="amount">1450</field>
+            <field name="date" eval="(datetime.now() - timedelta(days=5)).date()"/>
+            <field name="partner_id" ref="demo_vendor_wholesale"/>
+            <field name="method">upi</field>
+        </record>
+        <record id="demo_expense_5" model="gaming.expense">
+            <field name="name">Internet recharge</field>
+            <field name="category">utility</field>
+            <field name="amount">699</field>
+            <field name="date" eval="(datetime.now() - timedelta(days=3)).date()"/>
+            <field name="method">upi</field>
+        </record>
+        <record id="demo_expense_6" model="gaming.expense">
+            <field name="name">Cleaning supplies</field>
+            <field name="category">other</field>
+            <field name="amount">240</field>
+            <field name="date" eval="(datetime.now() - timedelta(days=1)).date()"/>
+            <field name="method">cash</field>
         </record>
     </data>
 </odoo>
