@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ════════════════════════════════════════════════════════
+         GAMING EXPENSE VIEWS
+         ════════════════════════════════════════════════════════ -->
+
+    <!-- Form View -->
+    <record id="view_gaming_expense_form" model="ir.ui.view">
+        <field name="name">gaming.expense.form</field>
+        <field name="model">gaming.expense</field>
+        <field name="arch" type="xml">
+            <form string="Expense" class="o_gaming_expense_form">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Expense description"/></h1>
+                        <div class="text-muted">Record a café operating expense with its payment trail.</div>
+                    </div>
+                    <separator string="Expense details"/>
+                    <group>
+                        <group>
+                            <field name="category"/>
+                            <field name="amount"/>
+                            <field name="date"/>
+                        </group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="method"/>
+                            <field name="reference"/>
+                        </group>
+                    </group>
+                    <separator string="Supporting information"/>
+                    <group string="Notes">
+                        <field name="notes" nolabel="1"/>
+                    </group>
+                    <group string="Attachments">
+                        <field name="attachment_ids" nolabel="1" widget="many2many_binary"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Tree View -->
+    <record id="view_gaming_expense_list" model="ir.ui.view">
+        <field name="name">gaming.expense.list</field>
+        <field name="model">gaming.expense</field>
+        <field name="arch" type="xml">
+            <list string="Expenses">
+                <field name="date"/>
+                <field name="name"/>
+                <field name="category" widget="badge"/>
+                <field name="amount" sum="Total"/>
+                <field name="partner_id"/>
+                <field name="method" widget="badge"/>
+                <field name="reference"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_gaming_expense_search" model="ir.ui.view">
+        <field name="name">gaming.expense.search</field>
+        <field name="model">gaming.expense</field>
+        <field name="arch" type="xml">
+            <search string="Search Expenses">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <filter name="filter_this_month" string="This Month"
+                        domain="[('date', '>=', context_today().strftime('%Y-%m-01'))]"/>
+                <filter name="filter_this_year" string="This Year"
+                        domain="[('date', '>=', context_today().strftime('%Y-01-01'))]"/>
+                <separator/>
+                <filter name="filter_rent" string="Rent"
+                        domain="[('category', '=', 'rent')]"/>
+                <filter name="filter_maintenance" string="Maintenance"
+                        domain="[('category', '=', 'maintenance')]"/>
+                <filter name="filter_vendor" string="Vendor"
+                        domain="[('category', '=', 'vendor')]"/>
+                <separator/>
+                <group>
+                    <filter name="group_category" string="Category"
+                            context="{'group_by': 'category'}"/>
+                    <filter name="group_partner" string="Paid To"
+                            context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_month" string="Month"
+                            context="{'group_by': 'date:month'}"/>
+                    <filter name="group_method" string="Payment Method"
+                            context="{'group_by': 'method'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Pivot View -->
+    <record id="view_gaming_expense_pivot" model="ir.ui.view">
+        <field name="name">gaming.expense.pivot</field>
+        <field name="model">gaming.expense</field>
+        <field name="arch" type="xml">
+            <pivot string="Expense Summary">
+                <field name="date" type="row" interval="month"/>
+                <field name="category" type="col"/>
+                <field name="amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_gaming_expense" model="ir.actions.act_window">
+        <field name="name">Expenses</field>
+        <field name="res_model">gaming.expense</field>
+        <field name="view_mode">list,form,pivot</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Record your first expense
+            </p>
+            <p>Track rent, maintenance, vendor payments, and other expenses.</p>
+        </field>
+    </record>
+
+    <!-- Expense Analysis -->
+    <record id="action_gaming_expense_analysis" model="ir.actions.act_window">
+        <field name="name">Expense Summary</field>
+        <field name="res_model">gaming.expense</field>
+        <field name="view_mode">pivot,list</field>
+    </record>
+</odoo>

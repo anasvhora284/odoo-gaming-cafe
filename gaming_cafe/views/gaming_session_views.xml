@@ -1,0 +1,387 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ════════════════════════════════════════════════════════
+         GAMING SESSION VIEWS
+         ════════════════════════════════════════════════════════ -->
+
+    <!-- Form View -->
+    <record id="view_gaming_session_form" model="ir.ui.view">
+        <field name="name">gaming.session.form</field>
+        <field name="model">gaming.session</field>
+        <field name="arch" type="xml">
+            <form string="Gaming Session" class="o_gaming_session_form">
+                <header>
+                    <!-- State transition buttons -->
+                    <button name="action_book"
+                            type="object"
+                            string="Book"
+                            class="oe_highlight"
+                            invisible="state != 'draft'"/>
+                    <button name="action_start"
+                            type="object"
+                            string="Start Session"
+                            class="oe_highlight"
+                            invisible="state not in ('draft', 'booked')"/>
+                    <button name="%(gaming_cafe.action_add_snack_wizard)d"
+                            type="action"
+                            string="Add Snack"
+                            class="btn-secondary"
+                            invisible="state not in ('playing', 'overtime')"
+                            context="{'default_session_id': id}"/>
+                    <button name="%(gaming_cafe.action_add_payment_wizard)d"
+                            type="action"
+                            string="Add Payment"
+                            class="btn-secondary"
+                            context="{'default_session_id': id}"/>
+                    <button name="%(gaming_cafe.action_end_session_wizard)d"
+                            type="action"
+                            string="End Session"
+                            class="btn-warning"
+                            invisible="state not in ('playing', 'overtime')"
+                            context="{'default_session_id': id}"/>
+                    <button name="action_complete"
+                            type="object"
+                            string="Complete"
+                            class="oe_highlight"
+                            invisible="state != 'pending_payment'"/>
+                    <button name="action_force_complete"
+                            type="object"
+                            string="Force Complete"
+                            class="btn-warning"
+                            invisible="state != 'pending_payment'"
+                            groups="gaming_cafe.group_gaming_owner"/>
+                    <button name="action_extend_30"
+                            type="object"
+                            string="+30 min"
+                            class="btn-info"
+                            invisible="state not in ('playing', 'overtime', 'booked')"/>
+                    <button name="action_extend_60"
+                            type="object"
+                            string="+60 min"
+                            class="btn-info"
+                            invisible="state not in ('playing', 'overtime', 'booked')"/>
+                    <button name="action_cancel"
+                            type="object"
+                            string="Cancel"
+                            invisible="state in ('done', 'cancelled')"/>
+                    <button name="action_reset_draft"
+                            type="object"
+                            string="Reset to Draft"
+                            invisible="state != 'cancelled'"/>
+                    <field name="state" widget="statusbar"
+                              statusbar_visible="draft,booked,playing,overtime,pending_payment,done,cancelled"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                        <div class="text-muted">
+                            <field name="customer_id" readonly="1"/> ·
+                            <field name="station_id" readonly="1"/>
+                        </div>
+                    </div>
+                    <group>
+                        <group string="Customer &amp; Booking">
+                            <field name="customer_id"/>
+                            <field name="customer_phone"/>
+                            <field name="source"/>
+                        </group>
+                        <group string="Station &amp; Pricing">
+                            <field name="station_id"/>
+                            <field name="station_type" invisible="1"/>
+                            <field name="rate_id"/>
+                            <field name="num_players"/>
+                        </group>
+                    </group>
+                    <separator string="Session timing and charges"/>
+                    <group>
+                        <group string="Timing">
+                            <field name="date"/>
+                            <field name="start_time"/>
+                            <field name="end_time"/>
+                            <field name="actual_end_time"
+                                   invisible="state not in ('pending_payment', 'done')"/>
+                            <field name="duration_planned" widget="float_time"/>
+                            <field name="duration_actual" widget="float_time"
+                                   invisible="state not in ('pending_payment', 'done')"/>
+                            <field name="extra_time"
+                                   invisible="extra_time == 0"/>
+                        </group>
+                        <group string="Financial summary" class="o_gaming_amounts_group">
+                            <field name="gaming_amount"/>
+                            <field name="extra_player_charge"
+                                   invisible="extra_player_charge == 0"/>
+                            <field name="snack_amount"/>
+                            <field name="extra_time_amount"
+                                   invisible="extra_time_amount == 0"/>
+                            <div class="o_td_label">
+                                <label for="total_amount" class="fw-bold"/>
+                            </div>
+                            <field name="total_amount" class="fw-bold" widget="monetary"/>
+                            <field name="paid_amount"/>
+                            <field name="balance_amount"
+                                   decoration-danger="balance_amount > 0"
+                                   decoration-success="balance_amount == 0"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Snacks" name="snacks">
+                            <div class="text-muted mb-2">
+                                Add snacks sold during this session. Their subtotal is included in the balance above.
+                            </div>
+                            <field name="snack_ids">
+                                <list editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="quantity"/>
+                                    <field name="unit_price"/>
+                                    <field name="subtotal"/>
+                                    <field name="added_time"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Payments" name="payments">
+                            <div class="text-muted mb-2">
+                                Record pre-payments, post-payments, and refunds for this session.
+                            </div>
+                            <field name="payment_ids">
+                                <list editable="bottom">
+                                    <field name="amount"/>
+                                    <field name="method"/>
+                                    <field name="payment_type"/>
+                                    <field name="date"/>
+                                    <field name="reference"/>
+                                    <field name="notes"/>
+                                </list>
+                            </field>
+                            <group class="oe_subtotal_footer">
+                                <field name="total_cash" string="Cash Total"/>
+                                <field name="total_upi" string="UPI Total"/>
+                            </group>
+                        </page>
+                        <page string="Notes" name="notes"
+                              invisible="state not in ('cancelled', 'done')">
+                            <group>
+                                <field name="cancel_reason"
+                                       invisible="state != 'cancelled'"/>
+                                <field name="refund_amount"
+                                       invisible="state != 'cancelled'"/>
+                                <field name="notes"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Tree View -->
+    <record id="view_gaming_session_list" model="ir.ui.view">
+        <field name="name">gaming.session.list</field>
+        <field name="model">gaming.session</field>
+        <field name="arch" type="xml">
+            <list string="Gaming Sessions"
+                  decoration-danger="state == 'overtime'"
+                  decoration-warning="state == 'pending_payment'"
+                  decoration-success="state == 'done'"
+                  decoration-muted="state == 'cancelled'">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="customer_id"/>
+                <field name="station_id"/>
+                <field name="start_time" widget="datetime"/>
+                <field name="end_time" widget="datetime"/>
+                <field name="num_players"/>
+                <field name="gaming_amount"/>
+                <field name="snack_amount"/>
+                <field name="total_amount" sum="Total"/>
+                <field name="paid_amount" sum="Paid"/>
+                <field name="balance_amount" sum="Balance"
+                       decoration-danger="balance_amount > 0"/>
+                <field name="total_cash" sum="Cash" optional="show"/>
+                <field name="total_upi" sum="UPI" optional="show"/>
+                <field name="source" optional="hide"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-primary="state == 'booked'"
+                       decoration-success="state in ('playing', 'done')"
+                       decoration-danger="state == 'overtime'"
+                       decoration-warning="state == 'pending_payment'"
+                       decoration-muted="state == 'cancelled'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Kanban View -->
+    <record id="view_gaming_session_kanban" model="ir.ui.view">
+        <field name="name">gaming.session.kanban</field>
+        <field name="model">gaming.session</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" class="o_kanban_mobile">
+                <field name="name"/>
+                <field name="customer_id"/>
+                <field name="station_id"/>
+                <field name="state"/>
+                <field name="total_amount"/>
+                <field name="balance_amount"/>
+                <field name="start_time"/>
+                <field name="end_time"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between mb-1">
+                            <strong><field name="name"/></strong>
+                            <field name="state" widget="badge"
+                                   decoration-info="state == 'draft'"
+                                   decoration-success="state in ('playing', 'done')"
+                                   decoration-danger="state == 'overtime'"
+                                   decoration-warning="state == 'pending_payment'"/>
+                        </div>
+                        <div><field name="customer_id"/></div>
+                        <div><field name="station_id"/></div>
+                        <div class="text-muted small">
+                            <field name="start_time" widget="datetime"/> →
+                            <field name="end_time" widget="datetime"/>
+                        </div>
+                        <div class="d-flex justify-content-between mt-2">
+                            <span>Total: ₹<field name="total_amount"/></span>
+                            <span t-if="record.balance_amount.raw_value > 0"
+                                  class="text-danger fw-bold">
+                                Due: ₹<field name="balance_amount"/>
+                            </span>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_gaming_session_search" model="ir.ui.view">
+        <field name="name">gaming.session.search</field>
+        <field name="model">gaming.session</field>
+        <field name="arch" type="xml">
+            <search string="Search Sessions">
+                <field name="name"/>
+                <field name="customer_id"/>
+                <field name="station_id"/>
+                <filter name="filter_today" string="Today"
+                        domain="[('date', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter name="filter_this_week" string="This Week"
+                        domain="[('date', '>=', (context_today() - datetime.timedelta(days=context_today().weekday())).strftime('%Y-%m-%d'))]"/>
+                <filter name="filter_this_month" string="This Month"
+                        domain="[('date', '>=', context_today().strftime('%Y-%m-01'))]"/>
+                <separator/>
+                <filter name="filter_active" string="Active"
+                        domain="[('state', 'in', ['playing', 'overtime'])]"/>
+                <filter name="filter_booked" string="Booked"
+                        domain="[('state', '=', 'booked')]"/>
+                <filter name="filter_pending" string="Pending Payment"
+                        domain="[('state', '=', 'pending_payment')]"/>
+                <filter name="filter_done" string="Completed"
+                        domain="[('state', '=', 'done')]"/>
+                <filter name="filter_cancelled" string="Cancelled"
+                        domain="[('state', '=', 'cancelled')]"/>
+                <separator/>
+                <filter name="filter_walkin" string="Walk-ins"
+                        domain="[('source', '=', 'walkin')]"/>
+                <filter name="filter_booking" string="Bookings"
+                        domain="[('source', '=', 'booking')]"/>
+                <separator/>
+                <group>
+                    <filter name="group_state" string="Status"
+                            context="{'group_by': 'state'}"/>
+                    <filter name="group_station" string="Station"
+                            context="{'group_by': 'station_id'}"/>
+                    <filter name="group_customer" string="Customer"
+                            context="{'group_by': 'customer_id'}"/>
+                    <filter name="group_date" string="Date"
+                            context="{'group_by': 'date'}"/>
+                    <filter name="group_month" string="Month"
+                            context="{'group_by': 'date:month'}"/>
+                    <filter name="group_source" string="Source"
+                            context="{'group_by': 'source'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Pivot View -->
+    <record id="view_gaming_session_pivot" model="ir.ui.view">
+        <field name="name">gaming.session.pivot</field>
+        <field name="model">gaming.session</field>
+        <field name="arch" type="xml">
+            <pivot string="Session Analysis">
+                <field name="date" type="row" interval="month"/>
+                <field name="station_id" type="col"/>
+                <field name="total_amount" type="measure"/>
+                <field name="gaming_amount" type="measure"/>
+                <field name="snack_amount" type="measure"/>
+                <field name="total_cash" type="measure"/>
+                <field name="total_upi" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Graph View -->
+    <record id="view_gaming_session_graph" model="ir.ui.view">
+        <field name="name">gaming.session.graph</field>
+        <field name="model">gaming.session</field>
+        <field name="arch" type="xml">
+            <graph string="Revenue Analysis" type="bar">
+                <field name="date" interval="day"/>
+                <field name="total_amount" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- ── Actions ──────────────────────────────────────────── -->
+
+    <!-- All Sessions -->
+    <record id="action_gaming_session" model="ir.actions.act_window">
+        <field name="name">All Sessions</field>
+        <field name="res_model">gaming.session</field>
+        <field name="view_mode">list,kanban,form,pivot,graph</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No gaming sessions yet
+            </p>
+            <p>Create a new session or use the Quick Booking wizard.</p>
+        </field>
+    </record>
+
+    <!-- Active Sessions -->
+    <record id="action_gaming_session_active" model="ir.actions.act_window">
+        <field name="name">Active Sessions</field>
+        <field name="res_model">gaming.session</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="domain">[('state', 'in', ['playing', 'overtime'])]</field>
+    </record>
+
+    <!-- Today's Sessions -->
+    <record id="action_gaming_session_today" model="ir.actions.act_window">
+        <field name="name">Today's Sessions</field>
+        <field name="res_model">gaming.session</field>
+        <field name="view_mode">list,kanban,form</field>
+
+    </record>
+
+    <!-- Upcoming Bookings -->
+    <record id="action_gaming_session_upcoming" model="ir.actions.act_window">
+        <field name="name">Upcoming Bookings</field>
+        <field name="res_model">gaming.session</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('state', '=', 'booked')]</field>
+        <field name="context">{'search_default_filter_booked': 1}</field>
+    </record>
+
+    <!-- Revenue Analysis -->
+    <record id="action_gaming_session_analysis" model="ir.actions.act_window">
+        <field name="name">Revenue Analysis</field>
+        <field name="res_model">gaming.session</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="domain">[('state', '=', 'done')]</field>
+    </record>
+</odoo>

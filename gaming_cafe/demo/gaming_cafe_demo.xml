@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Demo customers -->
+        <record id="demo_customer_rahul" model="res.partner">
+            <field name="name">Rahul Mehta</field>
+            <field name="phone">9876500011</field>
+            <field name="customer_rank">1</field>
+        </record>
+        <record id="demo_customer_amit" model="res.partner">
+            <field name="name">Amit Shah</field>
+            <field name="phone">9876500022</field>
+            <field name="customer_rank">1</field>
+        </record>
+        <record id="demo_customer_neha" model="res.partner">
+            <field name="name">Neha Patel</field>
+            <field name="phone">9876500033</field>
+            <field name="customer_rank">1</field>
+        </record>
+
+        <!-- Active walk-in session for the dashboard -->
+        <record id="demo_session_playing" model="gaming.session">
+            <field name="name">GS/DEMO/PLAYING</field>
+            <field name="customer_id" ref="demo_customer_rahul"/>
+            <field name="station_id" ref="gaming_cafe.station_ps5_01"/>
+            <field name="rate_id" ref="gaming_cafe.rate_normal_60"/>
+            <field name="date" eval="datetime.now().date()"/>
+            <field name="start_time" eval="datetime.now() - timedelta(minutes=25)"/>
+            <field name="end_time" eval="datetime.now() + timedelta(minutes=35)"/>
+            <field name="num_players">2</field>
+            <field name="state">playing</field>
+            <field name="source">walkin</field>
+        </record>
+
+        <!-- Upcoming booking for the dashboard -->
+        <record id="demo_session_booked" model="gaming.session">
+            <field name="name">GS/DEMO/BOOKED</field>
+            <field name="customer_id" ref="demo_customer_amit"/>
+            <field name="station_id" ref="gaming_cafe.station_racing"/>
+            <field name="rate_id" ref="gaming_cafe.rate_racing_60"/>
+            <field name="date" eval="datetime.now().date()"/>
+            <field name="start_time" eval="datetime.now() + timedelta(minutes=50)"/>
+            <field name="end_time" eval="datetime.now() + timedelta(minutes=110)"/>
+            <field name="num_players">1</field>
+            <field name="state">booked</field>
+            <field name="source">booking</field>
+        </record>
+
+        <!-- Completed session for reports and history -->
+        <record id="demo_session_done" model="gaming.session">
+            <field name="name">GS/DEMO/DONE</field>
+            <field name="customer_id" ref="demo_customer_neha"/>
+            <field name="station_id" ref="gaming_cafe.station_ps5_02"/>
+            <field name="rate_id" ref="gaming_cafe.rate_normal_60"/>
+            <field name="date" eval="(datetime.now() - timedelta(days=1)).date()"/>
+            <field name="start_time" eval="datetime.now() - timedelta(days=1, hours=2)"/>
+            <field name="end_time" eval="datetime.now() - timedelta(days=1, hours=1)"/>
+            <field name="actual_end_time" eval="datetime.now() - timedelta(days=1, hours=1)"/>
+            <field name="state">done</field>
+            <field name="source">booking</field>
+        </record>
+
+        <!-- Payments populate the cash/UPI summaries and session history -->
+        <record id="demo_payment_playing" model="gaming.payment">
+            <field name="session_id" ref="demo_session_playing"/>
+            <field name="amount">100</field>
+            <field name="method">upi</field>
+            <field name="payment_type">prepayment</field>
+            <field name="reference">DEMO-UPI-001</field>
+        </record>
+        <record id="demo_payment_booked" model="gaming.payment">
+            <field name="session_id" ref="demo_session_booked"/>
+            <field name="amount">200</field>
+            <field name="method">cash</field>
+            <field name="payment_type">prepayment</field>
+            <field name="reference">DEMO-CASH-001</field>
+        </record>
+        <record id="demo_payment_done" model="gaming.payment">
+            <field name="session_id" ref="demo_session_done"/>
+            <field name="amount">150</field>
+            <field name="method">cash</field>
+            <field name="payment_type">postpayment</field>
+            <field name="reference">DEMO-CASH-002</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Session Sequence -->
+        <record id="seq_gaming_session" model="ir.sequence">
+            <field name="name">Gaming Session</field>
+            <field name="code">gaming.session</field>
+            <field name="prefix">GS/%(year)s/</field>
+            <field name="padding">4</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <!-- Overtime Detection Cron -->
+        <record id="cron_check_overtime" model="ir.cron">
+            <field name="name">Gaming: Check Overtime Sessions</field>
+            <field name="model_id" ref="model_gaming_session"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_check_overtime()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="interval_number">1</field>
+            <field name="interval_type">minutes</field>
+        </record>
+    </data>
+</odoo>

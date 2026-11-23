@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ════════════════════════════════════════════════════════
+         GAMING STATION VIEWS
+         ════════════════════════════════════════════════════════ -->
+
+    <!-- Form View -->
+    <record id="view_gaming_station_form" model="ir.ui.view">
+        <field name="name">gaming.station.form</field>
+        <field name="model">gaming.station</field>
+        <field name="arch" type="xml">
+            <form string="Gaming Station" class="o_gaming_station_form">
+                <header>
+                    <button name="action_set_maintenance"
+                            type="object"
+                            string="Set Maintenance"
+                            class="btn-warning"
+                            invisible="is_maintenance or state == 'playing'"/>
+                    <button name="action_end_maintenance"
+                            type="object"
+                            string="End Maintenance"
+                            class="btn-success"
+                            invisible="not is_maintenance"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="available,playing,booked,maintenance"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_sessions"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-gamepad">
+                            <field name="session_count" widget="statinfo" string="Sessions"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Maintenance"
+                            bg_color="text-bg-warning"
+                            invisible="not is_maintenance"/>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Station Name..."/>
+                        </h1>
+                        <div class="text-muted">Configure a console, racing setup, or other gaming position.</div>
+                    </div>
+                    <separator string="Station identity"/>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="station_type"/>
+                            <field name="sequence"/>
+                        </group>
+                        <group>
+                            <field name="active"/>
+                            <field name="is_maintenance"/>
+                            <field name="current_session_id"/>
+                        </group>
+                    </group>
+                    <separator string="Equipment and notes"/>
+                    <group string="Equipment">
+                        <field name="equipment" nolabel="1" placeholder="Describe the equipment at this station..."/>
+                    </group>
+                    <group string="Notes">
+                        <field name="notes" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Tree View -->
+    <record id="view_gaming_station_list" model="ir.ui.view">
+        <field name="name">gaming.station.list</field>
+        <field name="model">gaming.station</field>
+        <field name="arch" type="xml">
+            <list string="Gaming Stations" default_order="sequence, name">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="station_type"/>
+                <field name="equipment"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'available'"
+                       decoration-danger="state == 'playing'"
+                       decoration-warning="state == 'booked'"
+                       decoration-muted="state == 'maintenance'"/>
+                <field name="current_session_id"/>
+                <field name="session_count"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Kanban View -->
+    <record id="view_gaming_station_kanban" model="ir.ui.view">
+        <field name="name">gaming.station.kanban</field>
+        <field name="model">gaming.station</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_mobile">
+                <field name="name"/>
+                <field name="state"/>
+                <field name="station_type"/>
+                <field name="current_session_id"/>
+                <field name="color"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <strong><field name="name"/></strong>
+                            <field name="state" widget="badge"
+                                   decoration-success="state == 'available'"
+                                   decoration-danger="state == 'playing'"
+                                   decoration-warning="state == 'booked'"
+                                   decoration-muted="state == 'maintenance'"/>
+                        </div>
+                        <div class="text-muted small">
+                            <field name="station_type"/>
+                        </div>
+                        <div t-if="record.current_session_id.value" class="mt-2">
+                            <field name="current_session_id"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_gaming_station" model="ir.actions.act_window">
+        <field name="name">Gaming Stations</field>
+        <field name="res_model">gaming.station</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Set up your gaming stations
+            </p>
+            <p>Create stations for each PS5/console in your café.</p>
+        </field>
+    </record>
+</odoo>

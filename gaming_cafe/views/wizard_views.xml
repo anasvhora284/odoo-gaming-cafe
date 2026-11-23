@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ════════════════════════════════════════════════════════
+         WIZARD VIEWS
+         ════════════════════════════════════════════════════════ -->
+
+    <!-- ── Quick Booking Wizard ─────────────────────────────── -->
+    <record id="view_quick_booking_wizard_form" model="ir.ui.view">
+        <field name="name">gaming.quick.booking.wizard.form</field>
+        <field name="model">gaming.quick.booking.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Quick Booking / Walk-in" class="o_gaming_quick_booking_form">
+                <div class="oe_title">
+                    <h2>Start a gaming session</h2>
+                    <div class="text-muted">Choose a customer, station, duration, and optional advance payment.</div>
+                </div>
+                <separator string="1. Customer"/>
+                <group>
+                    <group string="Customer details">
+                        <field name="is_new_customer"/>
+                        <field name="customer_id"
+                               invisible="is_new_customer"/>
+                        <field name="new_customer_name"
+                               invisible="not is_new_customer"/>
+                        <field name="new_customer_phone"
+                               invisible="not is_new_customer"/>
+                    </group>
+                    <group string="Station and players">
+                        <field name="station_id"/>
+                        <field name="rate_id"/>
+                        <field name="num_players"/>
+                        <field name="source"/>
+                    </group>
+                </group>
+                <separator string="2. Session setup"/>
+                <group>
+                    <group string="Timing">
+                        <field name="start_time"/>
+                        <field name="end_time"/>
+                    </group>
+                    <group string="Optional advance payment">
+                        <field name="prepayment_amount"/>
+                        <field name="prepayment_method"/>
+                    </group>
+                </group>
+                <separator string="Review"/>
+                <group class="o_gaming_booking_review">
+                    <field name="gaming_amount" readonly="1"/>
+                </group>
+                <footer>
+                    <button name="action_confirm"
+                            type="object"
+                            string="Create Session"
+                            class="oe_highlight"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_quick_booking_wizard" model="ir.actions.act_window">
+        <field name="name">Quick Booking</field>
+        <field name="res_model">gaming.quick.booking.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- ── Add Snack Wizard ─────────────────────────────────── -->
+    <record id="view_add_snack_wizard_form" model="ir.ui.view">
+        <field name="name">gaming.add.snack.wizard.form</field>
+        <field name="model">gaming.add.snack.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Add Snacks" class="o_gaming_snack_wizard_form">
+                <div class="oe_title">
+                    <h2>Add snacks to this session</h2>
+                    <div class="text-muted">Record items sold while the customer is playing.</div>
+                </div>
+                <group string="Session">
+                    <field name="session_id" readonly="1"/>
+                    <field name="session_name" readonly="1"/>
+                    <field name="customer_name" readonly="1"/>
+                </group>
+                <separator string="Snacks sold"/>
+                <field name="line_ids">
+                    <list editable="bottom">
+                        <field name="product_id"/>
+                        <field name="quantity"/>
+                        <field name="unit_price"/>
+                        <field name="subtotal"/>
+                    </list>
+                </field>
+                <footer>
+                    <button name="action_add_snacks"
+                            type="object"
+                            string="Add Snacks"
+                            class="oe_highlight"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_add_snack_wizard" model="ir.actions.act_window">
+        <field name="name">Add Snacks</field>
+        <field name="res_model">gaming.add.snack.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- ── Add Payment Wizard ───────────────────────────────── -->
+    <record id="view_add_payment_wizard_form" model="ir.ui.view">
+        <field name="name">gaming.add.payment.wizard.form</field>
+        <field name="model">gaming.add.payment.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Record Payment" class="o_gaming_payment_wizard_form">
+                <div class="oe_title">
+                    <h2>Record a payment</h2>
+                    <div class="text-muted">Keep the session balance accurate before closing the session.</div>
+                </div>
+                <group string="Session summary">
+                    <field name="session_name" readonly="1"/>
+                    <field name="customer_name" readonly="1"/>
+                    <field name="total_amount" readonly="1"/>
+                    <field name="balance_amount" readonly="1" class="fw-bold"/>
+                </group>
+                <separator string="Payment details"/>
+                <group>
+                    <group>
+                        <field name="session_id" readonly="1"/>
+                    </group>
+                    <group>
+                        <field name="amount"/>
+                        <field name="method"/>
+                        <field name="payment_type"/>
+                        <field name="reference"
+                               invisible="method != 'upi'"
+                               placeholder="UPI Transaction ID"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_add_payment"
+                            type="object"
+                            string="Record Payment"
+                            class="oe_highlight"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_add_payment_wizard" model="ir.actions.act_window">
+        <field name="name">Record Payment</field>
+        <field name="res_model">gaming.add.payment.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- ── End Session Wizard ───────────────────────────────── -->
+    <record id="view_end_session_wizard_form" model="ir.ui.view">
+        <field name="name">gaming.end.session.wizard.form</field>
+        <field name="model">gaming.end.session.wizard</field>
+        <field name="arch" type="xml">
+            <form string="End Session" class="o_gaming_end_session_form">
+                <div class="oe_title">
+                    <h2>End and complete session</h2>
+                    <div class="text-muted">Review the final amount, collect the balance, and close the session.</div>
+                </div>
+                <group string="Session summary">
+                    <field name="session_name" readonly="1"/>
+                    <field name="customer_name" readonly="1"/>
+                    <field name="station_name" readonly="1"/>
+                </group>
+                <separator string="Final amount"/>
+                <group>
+                    <group>
+                        <field name="session_id" readonly="1"/>
+                        <field name="gaming_amount" readonly="1"/>
+                        <field name="snack_amount" readonly="1"/>
+                        <field name="extra_player_charge" readonly="1"/>
+                    </group>
+                    <group>
+                        <field name="total_amount" readonly="1" class="fw-bold"/>
+                        <field name="paid_amount" readonly="1"/>
+                        <field name="balance_amount" readonly="1" class="fw-bold"/>
+                    </group>
+                </group>
+                <separator string="Collect remaining payment"/>
+                <group>
+                    <group>
+                        <field name="collect_payment"
+                               invisible="balance_amount == 0"/>
+                        <field name="payment_amount"
+                               invisible="not collect_payment or balance_amount == 0"/>
+                        <field name="payment_method"
+                               invisible="not collect_payment or balance_amount == 0"/>
+                           <field name="payment_reference"
+                               invisible="not collect_payment or balance_amount == 0"/>
+                    </group>
+                </group>
+                      <group string="Supervisor override">
+                    <field name="force_complete"/>
+                </group>
+                <footer>
+                    <button name="action_end_and_complete"
+                            type="object"
+                            string="End Session"
+                            class="oe_highlight"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_end_session_wizard" model="ir.actions.act_window">
+        <field name="name">End Session</field>
+        <field name="res_model">gaming.end.session.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

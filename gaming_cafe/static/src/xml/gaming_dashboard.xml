@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="gaming_cafe.GamingDashboard">
+        <main class="o_gaming_dashboard">
+            <header class="o_gaming_dashboard_header">
+                <div>
+                    <p class="o_gaming_eyebrow">Supervisor view</p>
+                    <h1>Gaming Cafe</h1>
+                    <p class="o_gaming_subtitle">Live station activity and today's takings</p>
+                </div>
+                <div class="o_gaming_header_actions">
+                    <span class="o_gaming_live_status"><span class="o_gaming_live_dot"/> Live</span>
+                    <button class="btn btn-outline-secondary" t-on-click="refresh" t-att-disabled="state.loading">
+                        <i class="fa fa-refresh me-1"/> Refresh
+                    </button>
+                    <button class="btn btn-primary" t-on-click="openBooking">
+                        <i class="fa fa-plus me-1"/> New Session
+                    </button>
+                </div>
+            </header>
+
+            <div t-if="state.error" class="alert alert-danger" role="alert">
+                Dashboard data could not be loaded. Try refreshing.
+            </div>
+
+            <section class="o_gaming_kpis" aria-label="Today's summary">
+                <article class="o_gaming_kpi">
+                    <span class="o_gaming_kpi_label">Today's revenue</span>
+                    <strong>Rs <t t-esc="formatAmount(state.data.today_revenue)"/></strong>
+                </article>
+                <article class="o_gaming_kpi">
+                    <span class="o_gaming_kpi_label">Completed sessions</span>
+                    <strong><t t-esc="state.data.today_sessions"/></strong>
+                </article>
+                <article class="o_gaming_kpi">
+                    <span class="o_gaming_kpi_label">Cash received</span>
+                    <strong>Rs <t t-esc="formatAmount(state.data.today_cash)"/></strong>
+                </article>
+                <article class="o_gaming_kpi">
+                    <span class="o_gaming_kpi_label">UPI received</span>
+                    <strong>Rs <t t-esc="formatAmount(state.data.today_upi)"/></strong>
+                </article>
+            </section>
+
+            <section class="o_gaming_section">
+                <div class="o_gaming_section_heading">
+                    <div>
+                        <p class="o_gaming_eyebrow">At a glance</p>
+                        <h2>Stations</h2>
+                    </div>
+                    <span class="o_gaming_section_count"><t t-esc="state.data.stations.length"/> stations</span>
+                </div>
+                <div t-if="state.loading" class="o_gaming_loading">Loading stations...</div>
+                <div t-else="" class="o_gaming_station_grid">
+                    <article t-foreach="state.data.stations" t-as="station" t-key="station.id" class="o_gaming_station_card" t-att-class="stationClass(station)">
+                        <div class="o_gaming_station_topline">
+                            <div>
+                                <span class="o_gaming_station_type"><t t-esc="station.station_type === 'racing' ? 'Racing setup' : 'Normal PS5'"/></span>
+                                <h3><t t-esc="station.name"/></h3>
+                            </div>
+                            <span class="o_gaming_station_state"><t t-esc="station.state_label || station.state"/></span>
+                        </div>
+                        <div t-if="station.session_id" class="o_gaming_station_detail">
+                            <div class="o_gaming_customer"><i class="fa fa-user me-2"/><t t-esc="station.customer"/></div>
+                            <div class="o_gaming_time"><t t-esc="formatDateTime(station.start_time)"/> - <t t-esc="formatDateTime(station.end_time)"/></div>
+                            <div t-if="['playing', 'overtime'].includes(station.state)" class="o_gaming_timer" t-att-class="timerClass(station)">
+                                <span><t t-esc="timerLabel(station)"/></span>
+                                <small t-if="station.state === 'overtime' || remainingSeconds(station) &lt; 0">overtime</small>
+                                <small t-else="">remaining</small>
+                            </div>
+                            <button class="btn btn-link p-0 o_gaming_open_link" t-on-click="() => openSession(station.session_id)">Open session <i class="fa fa-arrow-right ms-1"/></button>
+                        </div>
+                        <div t-else="" class="o_gaming_station_empty">
+                            <i class="fa fa-check-circle"/>
+                            <span>Ready for a customer</span>
+                        </div>
+                        <button t-if="!station.session_id" class="btn btn-outline-primary o_gaming_station_action" t-on-click="openBooking">
+                            <i class="fa fa-plus me-1"/> Book this station
+                        </button>
+                    </article>
+                </div>
+            </section>
+
+            <section class="o_gaming_section o_gaming_upcoming_section">
+                <div class="o_gaming_section_heading">
+                    <div>
+                        <p class="o_gaming_eyebrow">Next on the floor</p>
+                        <h2>Upcoming bookings</h2>
+                    </div>
+                </div>
+                <div t-if="!state.data.upcoming.length" class="o_gaming_empty_state">No upcoming bookings.</div>
+                <div t-else="" class="o_gaming_booking_list">
+                    <button t-foreach="state.data.upcoming" t-as="booking" t-key="booking.id" class="o_gaming_booking_row" t-on-click="() => openSession(booking.id)">
+                        <span class="o_gaming_booking_time"><t t-esc="formatDateTime(booking.start_time)"/></span>
+                        <span class="o_gaming_booking_customer"><strong><t t-esc="booking.customer"/></strong><small><t t-esc="booking.name"/></small></span>
+                        <span class="o_gaming_booking_station"><t t-esc="booking.station"/></span>
+                        <span class="o_gaming_booking_amount">Rs <t t-esc="formatAmount(booking.amount)"/></span>
+                        <i class="fa fa-chevron-right"/>
+                    </button>
+                </div>
+            </section>
+        </main>
+    </t>
+</templates>

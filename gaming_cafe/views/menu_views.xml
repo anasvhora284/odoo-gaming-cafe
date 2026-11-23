@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ════════════════════════════════════════════════════════
+         MENU STRUCTURE
+         ════════════════════════════════════════════════════════ -->
+
+    <!-- Root Menu -->
+    <menuitem id="menu_gaming_cafe_root"
+              name="Gaming Cafe"
+              web_icon="gaming_cafe,static/description/icon.png"
+              action="action_gaming_dashboard"
+              sequence="50"/>
+
+     <menuitem id="menu_gaming_dashboard"
+                 name="Dashboard"
+                 parent="menu_gaming_cafe_root"
+                 action="action_gaming_dashboard"
+                 sequence="1"/>
+
+     <menuitem id="menu_gaming_operations"
+                 name="Operations"
+                 parent="menu_gaming_cafe_root"
+                 sequence="10"/>
+
+    <!-- ── Quick Actions ────────────────────────────────────── -->
+    <menuitem id="menu_gaming_quick_booking"
+              name="Quick Booking"
+                 parent="menu_gaming_operations"
+              action="action_quick_booking_wizard"
+              sequence="1"/>
+
+    <!-- ── Sessions ─────────────────────────────────────────── -->
+    <menuitem id="menu_gaming_sessions"
+              name="Sessions"
+                 parent="menu_gaming_operations"
+                 sequence="2"/>
+
+    <menuitem id="menu_gaming_session_all"
+              name="All Sessions"
+              parent="menu_gaming_sessions"
+              action="action_gaming_session"
+              sequence="1"/>
+
+    <menuitem id="menu_gaming_session_active"
+              name="Active Sessions"
+              parent="menu_gaming_sessions"
+              action="action_gaming_session_active"
+              sequence="2"/>
+
+    <menuitem id="menu_gaming_session_today"
+              name="Today's Sessions"
+              parent="menu_gaming_sessions"
+              action="action_gaming_session_today"
+              sequence="3"/>
+
+    <menuitem id="menu_gaming_session_upcoming"
+              name="Upcoming Bookings"
+              parent="menu_gaming_sessions"
+              action="action_gaming_session_upcoming"
+              sequence="4"/>
+
+    <!-- ── Stations ─────────────────────────────────────────── -->
+    <menuitem id="menu_gaming_stations"
+              name="Stations"
+              parent="menu_gaming_operations"
+              action="action_gaming_station"
+              sequence="3"/>
+
+    <!-- ── Finance ──────────────────────────────────────────── -->
+    <menuitem id="menu_gaming_finance"
+              name="Finance"
+              parent="menu_gaming_cafe_root"
+              sequence="30"/>
+
+    <menuitem id="menu_gaming_payments"
+              name="Payments"
+              parent="menu_gaming_finance"
+              action="action_gaming_payment"
+              sequence="1"/>
+
+    <menuitem id="menu_gaming_expenses"
+              name="Expenses"
+              parent="menu_gaming_finance"
+              action="action_gaming_expense"
+              sequence="2"/>
+
+    <!-- ── Reports ──────────────────────────────────────────── -->
+    <menuitem id="menu_gaming_reports"
+              name="Reports"
+              parent="menu_gaming_cafe_root"
+              sequence="40"
+              groups="gaming_cafe.group_gaming_owner"/>
+
+    <menuitem id="menu_gaming_revenue_analysis"
+              name="Revenue Analysis"
+              parent="menu_gaming_reports"
+              action="action_gaming_session_analysis"
+              sequence="1"/>
+
+    <menuitem id="menu_gaming_payment_analysis"
+              name="Payment Analysis"
+              parent="menu_gaming_reports"
+              action="action_gaming_payment_analysis"
+              sequence="2"/>
+
+    <menuitem id="menu_gaming_expense_analysis"
+              name="Expense Summary"
+              parent="menu_gaming_reports"
+              action="action_gaming_expense_analysis"
+              sequence="3"/>
+
+    <!-- ── Configuration ────────────────────────────────────── -->
+    <menuitem id="menu_gaming_config"
+              name="Configuration"
+              parent="menu_gaming_cafe_root"
+              sequence="50"
+              groups="gaming_cafe.group_gaming_owner"/>
+
+    <menuitem id="menu_gaming_config_rates"
+              name="Rates"
+              parent="menu_gaming_config"
+              action="action_gaming_rate"
+              sequence="1"/>
+</odoo>

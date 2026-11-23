@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ════════════════════════════════════════════════════════
+         GAMING PAYMENT VIEWS
+         ════════════════════════════════════════════════════════ -->
+
+    <!-- Form View -->
+    <record id="view_gaming_payment_form" model="ir.ui.view">
+        <field name="name">gaming.payment.form</field>
+        <field name="model">gaming.payment</field>
+        <field name="arch" type="xml">
+            <form string="Payment" class="o_gaming_payment_form">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="session_id"/></h1>
+                        <div class="text-muted">Payment received for a gaming session.</div>
+                    </div>
+                    <separator string="Payment details"/>
+                    <group>
+                        <group string="Session">
+                            <field name="customer_id" readonly="1"/>
+                            <field name="station_id" readonly="1"/>
+                            <field name="session_date" readonly="1"/>
+                        </group>
+                        <group string="Amount and method">
+                            <field name="amount" class="fw-bold"/>
+                            <field name="method"/>
+                            <field name="payment_type"/>
+                            <field name="date"/>
+                        </group>
+                    </group>
+                    <group string="Reference and notes">
+                        <field name="reference" placeholder="UPI transaction ID or receipt number"/>
+                        <field name="notes" nolabel="1" placeholder="Add an internal note..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Tree View -->
+    <record id="view_gaming_payment_list" model="ir.ui.view">
+        <field name="name">gaming.payment.list</field>
+        <field name="model">gaming.payment</field>
+        <field name="arch" type="xml">
+            <list string="Payments"
+                  decoration-info="payment_type == 'prepayment'"
+                  decoration-success="payment_type == 'postpayment'"
+                  decoration-danger="payment_type == 'refund'">
+                <field name="date"/>
+                <field name="session_id"/>
+                <field name="customer_id"/>
+                <field name="station_id"/>
+                <field name="amount" sum="Total"/>
+                <field name="method" widget="badge"/>
+                <field name="payment_type" widget="badge"/>
+                <field name="reference"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_gaming_payment_search" model="ir.ui.view">
+        <field name="name">gaming.payment.search</field>
+        <field name="model">gaming.payment</field>
+        <field name="arch" type="xml">
+            <search string="Search Payments">
+                <field name="session_id"/>
+                <field name="customer_id"/>
+                <field name="reference"/>
+                <filter name="filter_today" string="Today"
+                        domain="[('session_date', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter name="filter_this_month" string="This Month"
+                        domain="[('session_date', '>=', context_today().strftime('%Y-%m-01'))]"/>
+                <separator/>
+                <filter name="filter_cash" string="Cash"
+                        domain="[('method', '=', 'cash')]"/>
+                <filter name="filter_upi" string="UPI"
+                        domain="[('method', '=', 'upi')]"/>
+                <separator/>
+                <group>
+                    <filter name="group_method" string="Payment Method"
+                            context="{'group_by': 'method'}"/>
+                    <filter name="group_type" string="Payment Type"
+                            context="{'group_by': 'payment_type'}"/>
+                    <filter name="group_station" string="Station"
+                            context="{'group_by': 'station_id'}"/>
+                    <filter name="group_date" string="Date"
+                            context="{'group_by': 'session_date'}"/>
+                    <filter name="group_month" string="Month"
+                            context="{'group_by': 'session_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Pivot View -->
+    <record id="view_gaming_payment_pivot" model="ir.ui.view">
+        <field name="name">gaming.payment.pivot</field>
+        <field name="model">gaming.payment</field>
+        <field name="arch" type="xml">
+            <pivot string="Payment Analysis">
+                <field name="session_date" type="row" interval="day"/>
+                <field name="method" type="col"/>
+                <field name="amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_gaming_payment" model="ir.actions.act_window">
+        <field name="name">Payments</field>
+        <field name="res_model">gaming.payment</field>
+        <field name="view_mode">list,form,pivot</field>
+
+    </record>
+
+    <!-- Payment Analysis -->
+    <record id="action_gaming_payment_analysis" model="ir.actions.act_window">
+        <field name="name">Payment Analysis</field>
+        <field name="res_model">gaming.payment</field>
+        <field name="view_mode">pivot,list</field>
+
+    </record>
+</odoo>

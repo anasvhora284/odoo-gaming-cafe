@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ════════════════════════════════════════════════════════
+         GAMING RATE VIEWS
+         ════════════════════════════════════════════════════════ -->
+
+    <!-- Form View -->
+    <record id="view_gaming_rate_form" model="ir.ui.view">
+        <field name="name">gaming.rate.form</field>
+        <field name="model">gaming.rate</field>
+        <field name="arch" type="xml">
+            <form string="Gaming Rate" class="o_gaming_rate_form">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1" placeholder="Rate name"/>
+                        </h1>
+                        <div class="text-muted">Define the price for one station type and duration.</div>
+                    </div>
+                    <separator string="Rate setup"/>
+                    <group>
+                        <group>
+                            <field name="station_type"/>
+                            <field name="duration_minutes"/>
+                        </group>
+                        <group string="Pricing">
+                            <field name="price"/>
+                            <field name="extra_player_charge"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Tree View -->
+    <record id="view_gaming_rate_list" model="ir.ui.view">
+        <field name="name">gaming.rate.list</field>
+        <field name="model">gaming.rate</field>
+        <field name="arch" type="xml">
+            <list string="Gaming Rates" editable="bottom">
+                <field name="station_type"/>
+                <field name="duration_minutes"/>
+                <field name="price"/>
+                <field name="extra_player_charge"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_gaming_rate" model="ir.actions.act_window">
+        <field name="name">Gaming Rates</field>
+        <field name="res_model">gaming.rate</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Configure your gaming rates
+            </p>
+            <p>Set pricing for each station type and duration.</p>
+        </field>
+    </record>
+</odoo>

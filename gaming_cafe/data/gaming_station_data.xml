@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Gaming Stations -->
+        <record id="station_ps5_01" model="gaming.station">
+            <field name="name">PS5-01</field>
+            <field name="code">PS5-01</field>
+            <field name="sequence">1</field>
+            <field name="station_type">normal</field>
+            <field name="equipment">PlayStation 5 + Normal Controller</field>
+        </record>
+
+        <record id="station_ps5_02" model="gaming.station">
+            <field name="name">PS5-02</field>
+            <field name="code">PS5-02</field>
+            <field name="sequence">2</field>
+            <field name="station_type">normal</field>
+            <field name="equipment">PlayStation 5 + Normal Controller</field>
+        </record>
+
+        <record id="station_racing" model="gaming.station">
+            <field name="name">PS5-Racing</field>
+            <field name="code">RACING</field>
+            <field name="sequence">3</field>
+            <field name="station_type">racing</field>
+            <field name="equipment">PlayStation 5 + Racing Wheel + Gearbox + Racing Setup</field>
+        </record>
+    </data>
+</odoo>

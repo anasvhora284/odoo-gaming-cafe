@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="module_category_gaming_cafe" model="ir.module.category">
+        <field name="name">Gaming Café</field>
+        <field name="sequence">100</field>
+    </record>
+
+    <!-- Privilege for Gaming Cafe -->
+    <record model="res.groups.privilege" id="res_groups_privilege_gaming_cafe">
+        <field name="name">Gaming Café</field>
+        <field name="category_id" ref="module_category_gaming_cafe"/>
+    </record>
+
+    <!-- Supervisor Group -->
+    <record id="group_gaming_supervisor" model="res.groups">
+        <field name="name">Supervisor</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="res_groups_privilege_gaming_cafe"/>
+        <field name="comment">Can manage sessions, payments, snacks. Cannot access settings or expenses.</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- Owner Group (inherits Supervisor) -->
+    <record id="group_gaming_owner" model="res.groups">
+        <field name="name">Owner / Manager</field>
+        <field name="sequence">20</field>
+        <field name="privilege_id" ref="res_groups_privilege_gaming_cafe"/>
+        <field name="implied_ids" eval="[(4, ref('group_gaming_supervisor'))]"/>
+        <field name="comment">Full access to all gaming café features including configuration, expenses, and reports.</field>
+        <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+</odoo>

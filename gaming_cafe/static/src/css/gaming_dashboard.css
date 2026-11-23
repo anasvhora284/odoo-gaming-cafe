@@ -1,0 +1,374 @@
+:root {
+    --gaming-ink: #17211b;
+    --gaming-muted: #6f7b73;
+    --gaming-line: #dce4de;
+    --gaming-paper: #f4f7f3;
+    --gaming-white: #ffffff;
+    --gaming-green: #1e7a4d;
+    --gaming-amber: #b56a11;
+    --gaming-red: #b83a35;
+}
+
+.o_gaming_dashboard {
+    min-height: 100%;
+    padding: 32px clamp(20px, 4vw, 56px) 56px;
+    color: var(--gaming-ink);
+    background: radial-gradient(circle at top right, #e5efe7 0, transparent 32%), var(--gaming-paper);
+    font-family: "Lato", sans-serif;
+}
+
+.o_gaming_session_form .oe_title,
+.o_gaming_station_form .oe_title,
+.o_gaming_rate_form .oe_title,
+.o_gaming_payment_form .oe_title,
+.o_gaming_expense_form .oe_title,
+.o_gaming_quick_booking_form .oe_title,
+.o_gaming_snack_wizard_form .oe_title,
+.o_gaming_payment_wizard_form .oe_title,
+.o_gaming_end_session_form .oe_title {
+    margin-bottom: 18px;
+}
+
+.o_gaming_session_form .o_gaming_amounts_group,
+.o_gaming_end_session_form .o_gaming_booking_review {
+    padding: 14px 16px;
+    border: 1px solid #dce4de;
+    border-radius: 6px;
+    background: #f7faf7;
+}
+
+.o_gaming_session_form .o_gaming_amounts_group .o_field_widget,
+.o_gaming_end_session_form .o_gaming_booking_review .o_field_widget {
+    font-weight: 700;
+}
+
+.o_gaming_dashboard_header,
+.o_gaming_section_heading,
+.o_gaming_station_topline,
+.o_gaming_header_actions,
+.o_gaming_live_status {
+    display: flex;
+    align-items: center;
+}
+
+.o_gaming_dashboard_header,
+.o_gaming_section_heading {
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.o_gaming_dashboard_header {
+    margin-bottom: 28px;
+}
+
+.o_gaming_dashboard h1,
+.o_gaming_dashboard h2,
+.o_gaming_dashboard h3,
+.o_gaming_dashboard p {
+    margin-top: 0;
+}
+
+.o_gaming_dashboard h1 {
+    margin-bottom: 4px;
+    font-size: 32px;
+    letter-spacing: 0;
+    font-weight: 800;
+}
+
+.o_gaming_dashboard h2 {
+    margin-bottom: 0;
+    font-size: 22px;
+    letter-spacing: 0;
+    font-weight: 800;
+}
+
+.o_gaming_dashboard h3 {
+    margin-bottom: 0;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.o_gaming_eyebrow {
+    margin-bottom: 6px;
+    color: var(--gaming-green);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+.o_gaming_subtitle {
+    margin-bottom: 0;
+    color: var(--gaming-muted);
+}
+
+.o_gaming_header_actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.o_gaming_live_status {
+    gap: 7px;
+    margin-right: 8px;
+    color: var(--gaming-green);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.o_gaming_live_dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gaming-green);
+    box-shadow: 0 0 0 4px #d6eddf;
+}
+
+.o_gaming_kpis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 34px;
+}
+
+.o_gaming_kpi {
+    padding: 20px;
+    border: 1px solid var(--gaming-line);
+    border-radius: 8px;
+    background: var(--gaming-white);
+}
+
+.o_gaming_kpi_label {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--gaming-muted);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.o_gaming_kpi strong {
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.o_gaming_section {
+    margin-bottom: 34px;
+}
+
+.o_gaming_section_heading {
+    margin-bottom: 15px;
+}
+
+.o_gaming_section_count {
+    color: var(--gaming-muted);
+    font-size: 13px;
+}
+
+.o_gaming_station_grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.o_gaming_station_card {
+    min-height: 244px;
+    padding: 22px;
+    border: 1px solid var(--gaming-line);
+    border-top: 4px solid var(--gaming-green);
+    border-radius: 8px;
+    background: var(--gaming-white);
+}
+
+.o_gaming_station_card.is-playing,
+.o_gaming_station_card.is-overtime {
+    border-top-color: var(--gaming-red);
+}
+
+.o_gaming_station_card.is-booked {
+    border-top-color: var(--gaming-amber);
+}
+
+.o_gaming_station_topline {
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.o_gaming_station_type {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--gaming-muted);
+    font-size: 12px;
+}
+
+.o_gaming_station_state {
+    padding: 5px 8px;
+    border-radius: 4px;
+    background: #e6f4eb;
+    color: var(--gaming-green);
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.is-playing .o_gaming_station_state,
+.is-overtime .o_gaming_station_state {
+    background: #fae5e3;
+    color: var(--gaming-red);
+}
+
+.is-booked .o_gaming_station_state {
+    background: #fff0d8;
+    color: var(--gaming-amber);
+}
+
+.o_gaming_customer,
+.o_gaming_time {
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.o_gaming_time {
+    color: var(--gaming-muted);
+}
+
+.o_gaming_timer {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin: 18px 0;
+}
+
+.o_gaming_timer span {
+    font-size: 30px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+}
+
+.o_gaming_timer small {
+    color: var(--gaming-muted);
+    font-size: 12px;
+}
+
+.o_gaming_timer.is-ending span,
+.o_gaming_timer.is-overtime span {
+    color: var(--gaming-red);
+}
+
+.o_gaming_timer.is-overtime span {
+    animation: gaming-pulse 1.4s ease-in-out infinite;
+}
+
+.o_gaming_station_empty {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 92px;
+    color: var(--gaming-green);
+    font-size: 14px;
+}
+
+.o_gaming_station_action {
+    width: 100%;
+}
+
+.o_gaming_open_link {
+    color: var(--gaming-green);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.o_gaming_booking_list {
+    overflow: hidden;
+    border: 1px solid var(--gaming-line);
+    border-radius: 8px;
+    background: var(--gaming-white);
+}
+
+.o_gaming_booking_row {
+    display: grid;
+    grid-template-columns: 150px minmax(160px, 1fr) minmax(120px, 0.7fr) 120px 18px;
+    align-items: center;
+    width: 100%;
+    gap: 16px;
+    padding: 15px 20px;
+    border: 0;
+    border-bottom: 1px solid var(--gaming-line);
+    background: transparent;
+    color: var(--gaming-ink);
+    text-align: left;
+}
+
+.o_gaming_booking_row:last-child {
+    border-bottom: 0;
+}
+
+.o_gaming_booking_row:hover {
+    background: #f7faf7;
+}
+
+.o_gaming_booking_time,
+.o_gaming_booking_amount {
+    font-weight: 800;
+}
+
+.o_gaming_booking_customer small {
+    display: block;
+    margin-top: 3px;
+    color: var(--gaming-muted);
+    font-size: 12px;
+}
+
+.o_gaming_booking_station {
+    color: var(--gaming-muted);
+}
+
+.o_gaming_booking_row > i {
+    color: var(--gaming-muted);
+}
+
+.o_gaming_empty_state,
+.o_gaming_loading {
+    padding: 28px;
+    border: 1px dashed var(--gaming-line);
+    color: var(--gaming-muted);
+    text-align: center;
+}
+
+@keyframes gaming-pulse {
+    50% { opacity: 0.55; }
+}
+
+@media (max-width: 900px) {
+    .o_gaming_kpis,
+    .o_gaming_station_grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .o_gaming_booking_row {
+        grid-template-columns: 110px minmax(140px, 1fr) 18px;
+    }
+
+    .o_gaming_booking_station,
+    .o_gaming_booking_amount {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .o_gaming_dashboard_header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .o_gaming_header_actions {
+        justify-content: flex-start;
+    }
+
+    .o_gaming_kpis,
+    .o_gaming_station_grid {
+        grid-template-columns: 1fr;
+    }
+}
