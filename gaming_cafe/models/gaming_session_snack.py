@@ -66,17 +66,16 @@ class GamingSessionSnack(models.Model):
                 location_dest = self.env.ref('stock.stock_location_customers', raise_if_not_found=False)
                 if location_src and location_dest:
                     move = self.env['stock.move'].create({
-                        'name': _('Snack: %s → %s') % (
-                            line.product_id.name, line.session_id.name
-                        ),
                         'product_id': line.product_id.id,
                         'product_uom_qty': line.quantity,
                         'product_uom': line.product_id.uom_id.id,
                         'location_id': location_src.id,
                         'location_dest_id': location_dest.id,
+                        'origin': line.session_id.name,
                     })
                     move._action_confirm()
                     move._action_assign()
-                    move.move_line_ids.write({'quantity': line.quantity})
+                    move.quantity = line.quantity
+                    move.picked = True
                     move._action_done()
         return lines
