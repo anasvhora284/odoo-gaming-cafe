@@ -77,7 +77,6 @@
                 </div>
                 <group string="Session">
                     <field name="session_id" readonly="1"/>
-                    <field name="session_name" readonly="1"/>
                     <field name="customer_name" readonly="1"/>
                 </group>
                 <separator string="Snacks sold"/>
