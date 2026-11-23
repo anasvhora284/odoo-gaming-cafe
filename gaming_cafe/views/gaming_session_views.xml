@@ -115,10 +115,7 @@
                             <field name="snack_amount"/>
                             <field name="extra_time_amount"
                                    invisible="extra_time_amount == 0"/>
-                            <div class="o_td_label">
-                                <label for="total_amount" class="fw-bold"/>
-                            </div>
-                            <field name="total_amount" class="fw-bold" widget="monetary"/>
+                            <field name="total_amount" class="fw-bold"/>
                             <field name="paid_amount"/>
                             <field name="balance_amount"
                                    decoration-danger="balance_amount > 0"
