@@ -42,8 +42,6 @@ Features
         'data/gaming_station_data.xml',
         'data/gaming_rate_data.xml',
         'data/gaming_snack_data.xml',
-        # Demo records are loaded after the master data they reference.
-        'demo/gaming_cafe_demo.xml',
         # Views
         'views/gaming_dashboard_views.xml',
         'views/wizard_views.xml',
@@ -53,6 +51,9 @@ Features
         'views/gaming_payment_views.xml',
         'views/gaming_expense_views.xml',
         'views/menu_views.xml',
+    ],
+    'demo': [
+        'demo/gaming_cafe_demo.xml',
     ],
     'assets': {
         'web.assets_backend': [
