@@ -102,8 +102,8 @@
                             <field name="end_time"/>
                             <field name="actual_end_time"
                                    invisible="state not in ('pending_payment', 'done')"/>
-                            <field name="duration_planned" widget="float_time"/>
-                            <field name="duration_actual" widget="float_time"
+                            <field name="duration_planned"/>
+                            <field name="duration_actual"
                                    invisible="state not in ('pending_payment', 'done')"/>
                             <field name="extra_time"
                                    invisible="extra_time == 0"/>
@@ -365,6 +365,7 @@
         <field name="name">Today's Sessions</field>
         <field name="res_model">gaming.session</field>
         <field name="view_mode">list,kanban,form</field>
+        <field name="context">{'search_default_filter_today': 1}</field>
 
     </record>
 
