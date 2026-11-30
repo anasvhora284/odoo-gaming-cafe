@@ -134,4 +134,4 @@ The full original plan is in [`docs/IMPLEMENTATION_PLAN.md`](docs/IMPLEMENTATION
 
 ## Licence
 
-LGPL-3.0, the Odoo community norm. See [`LICENSE`](LICENSE).
+LGPL-3.0, the Odoo community norm. See [`LICENSE`](LICENSE).  
